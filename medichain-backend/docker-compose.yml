@@ -1,0 +1,148 @@
+# MediChain — docker-compose.yml
+# Removed obsolete `version:` key (Docker Compose v2+ ignores it with a warning)
+
+services:
+
+  # ── PostgreSQL ──────────────────────────────────────────────
+  postgres:
+    image: postgres:15-alpine
+    container_name: medichain_postgres
+    environment:
+      POSTGRES_DB:       medichain
+      POSTGRES_USER:     app_user        # This creates the role — 004_rls.sql skips it safely
+      POSTGRES_PASSWORD: password
+    ports:
+      - '5432:5432'
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      # Migration files run in filename order on first init only
+      - ./src/db/migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U app_user -d medichain']
+      interval: 10s
+      timeout: 5s
+      retries: 10          # Increased — migrations can take time on first boot
+      start_period: 30s    # Give PostgreSQL time to run all migrations before health is checked
+    restart: unless-stopped
+
+  # ── Redis ───────────────────────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: medichain_redis
+    command: redis-server --databases 16 --save "" --appendonly no
+    ports:
+      - '6379:6379'
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+    restart: unless-stopped
+
+  # ── MinIO (S3 Compatible Storage) ───────────────────────────
+  minio:
+    image: minio/minio
+    container_name: medichain_minio
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: admin
+      MINIO_ROOT_PASSWORD: password123
+      MINIO_API_CORS_ALLOW_ORIGIN: "*"   # Allow browser PUT uploads from any origin
+    ports:
+      - '9000:9000'
+      - '9001:9001'
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # ── MinIO Bucket Initialization ─────────────────────────────
+  minio-init:
+    image: minio/mc
+    container_name: medichain_minio_init
+    depends_on:
+      minio:
+        condition: service_healthy
+    entrypoint: >
+      /bin/sh -c "
+      echo 'Waiting for MinIO...';
+      sleep 2;
+      /usr/bin/mc alias set myminio http://minio:9000 admin password123;
+      /usr/bin/mc mb myminio/prescriptions --ignore-existing;
+      /usr/bin/mc anonymous set public myminio/prescriptions;
+      echo 'Bucket initialized';
+      exit 0;
+      "
+
+  # ── Node.js API ─────────────────────────────────────────────
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: medichain_api
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      # These override .env — use Docker service names, not localhost
+      DATABASE_URL:        postgresql://app_user:password@postgres:5432/medichain
+      REDIS_CACHE_URL:     redis://redis:6379/0
+      REDIS_QUEUE_URL:     redis://redis:6379/1
+      NODE_ENV:            development
+      PORT:                3000
+      S3_ENDPOINT:         http://minio:9000        # Internal Docker hostname for SDK calls
+      S3_PUBLIC_ENDPOINT:  http://localhost:9000    # Browser-accessible URL for presigned URLs
+      S3_BUCKET_PRIMARY:   prescriptions
+      AWS_ACCESS_KEY_ID:   admin
+      AWS_SECRET_ACCESS_KEY: password123
+    ports:
+      - '3000:3000'
+    volumes:
+      - ./src:/app/src:ro    # Live-reload source changes without rebuild
+    command: node src/server.js
+    restart: unless-stopped
+
+  # ── AI Workers ──────────────────────────────────────────────
+  workers:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: medichain_workers
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      # These override .env — use Docker service names
+      DATABASE_URL:        postgresql://app_user:password@postgres:5432/medichain
+      REDIS_CACHE_URL:     redis://redis:6379/0
+      REDIS_QUEUE_URL:     redis://redis:6379/1
+      NODE_ENV:            development
+      S3_ENDPOINT:         http://minio:9000
+      S3_PUBLIC_ENDPOINT:  http://localhost:9000
+      S3_BUCKET_PRIMARY:   prescriptions
+      AWS_ACCESS_KEY_ID:   admin
+      AWS_SECRET_ACCESS_KEY: password123
+    volumes:
+      - ./src:/app/src:ro    # Live-reload source changes without rebuild
+    command: node src/agents/index.js
+    restart: unless-stopped
+
+volumes:
+  pg_data:
+  redis_data:
+  minio_data:
