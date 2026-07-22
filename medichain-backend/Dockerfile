@@ -6,7 +6,7 @@
 # Imports ../../middleware/ → /app/src/middleware/ ✅
 # ─────────────────────────────────────────────────────────────
 
-FROM node:20-alpine
+FROM node:20-alpine AS production
 
 # Build tools for native modules (bcrypt)
 RUN apk add --no-cache dumb-init python3 make g++

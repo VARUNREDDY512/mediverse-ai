@@ -5,7 +5,7 @@ import { getMedicalRecord, listRecordVersions } from '@/services/recordService.j
 import { useAuth }                  from '@/context/AuthContext.jsx';
 import { PageTransition, StaggerList, StaggerItem, Skeleton } from '@/components/animations';
 import { SectionHeader, StatusBadge, EmptyState } from '@/components/ui';
-import { ChevronDown, ChevronRight, Pill, Heart, FileText, GitBranch } from 'lucide-react';
+import { ChevronDown, ChevronRight, Pill, Heart, FileText, GitBranch, Sparkles, HeartPulse } from 'lucide-react';
 import { format }                   from 'date-fns';
 
 const VISIT_ICON = { initial:'🌱', follow_up:'↩', emergency:'🚨', teleconsult:'💻', review:'🔍' };
@@ -32,9 +32,13 @@ function VersionCard({ version }) {
         onClick={() => setOpen((o) => !o)}
         whileHover={{ backgroundColor:'var(--accent-glow)' }}
         className="flex items-start justify-between gap-4 p-5 cursor-pointer"
+        style={{ background: 'var(--bg-surface2)' }}
       >
         <div className="flex items-center gap-3">
-          <span className="text-xl">{VISIT_ICON[version.visit_type] ?? '◎'}</span>
+          <div className="w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0"
+            style={{ background:'rgba(11,94,215,0.10)', border:'1px solid rgba(11,94,215,0.18)' }}>
+            <span className="text-lg">{VISIT_ICON[version.visit_type] ?? '◎'}</span>
+          </div>
           <div>
             <div className="flex items-center gap-2 mb-0.5">
               <span className="text-xs font-mono" style={{ color:'var(--text-muted)' }}>v{version.version_number}</span>
@@ -164,42 +168,96 @@ export default function RecordsPage() {
     </PageTransition>
   );
 
-  return (
-    <PageTransition className="page-section max-w-3xl">
-      <SectionHeader title="Medical Records" subtitle={`${versions.length} visit${versions.length!==1?'s':''} recorded`}
-        action={<Link to="/records/timeline"><button className="btn-secondary text-sm"><GitBranch size={14}/> Timeline</button></Link>} />
+  const firstName = user?.fullName?.split(' ')[0] ?? 'there';
 
-      {/* Record meta */}
-      {record && (
-        <motion.div initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} className="glass-card p-6 mb-6">
-          <div className="flex items-center justify-between mb-4">
-            <p className="font-display font-semibold" style={{ color:'var(--text-primary)' }}>Health summary</p>
-            <span className="badge badge-green">Active</span>
+  return (
+    <PageTransition className="page-section max-w-4xl">
+      <div className="space-y-6">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="glass-card relative overflow-hidden p-6 md:p-8"
+        >
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background: 'radial-gradient(circle at 16% 18%, rgba(0,212,255,0.14), transparent 28%), radial-gradient(circle at 82% 8%, rgba(11,94,215,0.16), transparent 28%), linear-gradient(135deg, var(--bg-surface), var(--bg-surface2))',
+            }}
+          />
+          <div className="relative z-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-2xl">
+              <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.24em]" style={{ color: 'var(--accent-cyan)' }}>
+                <Sparkles size={12} />
+                <span>Private health space</span>
+              </div>
+              <h1 className="mt-3 font-display font-bold text-3xl md:text-4xl" style={{ color: 'var(--text-primary)' }}>
+                Your records, in plain view
+              </h1>
+              <p className="mt-3 text-sm md:text-base leading-7" style={{ color: 'var(--text-secondary)' }}>
+                Review visit notes, medications, and key details without digging through a dense medical chart.
+              </p>
+            </div>
+            <div className="flex items-center gap-3">
+              <Link to="/records/timeline" className="btn-secondary text-sm">
+                <GitBranch size={14} /> Timeline
+              </Link>
+            </div>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
-            <MetaBadge label="Blood type"  value={record.blood_type ?? '—'} accent="#60A5FA" />
-            <MetaBadge label="Allergies"   value={record.allergies?.length ?? 0} accent="#F87171" />
-            <MetaBadge label="Conditions"  value={record.chronic_conditions?.length ?? 0} accent="#FCD34D" />
-            <MetaBadge label="Total visits" value={record.version_count ?? 0} accent="var(--accent-cyan)" />
+
+          <div className="relative z-10 mt-6 grid gap-3 sm:grid-cols-3">
+            <div className="rounded-2xl border p-4" style={{ background: 'var(--bg-glass)', borderColor: 'var(--border)' }}>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em]" style={{ color: 'var(--text-muted)' }}>Hello</p>
+              <p className="mt-2 text-lg font-semibold" style={{ color: 'var(--text-primary)' }}>Hi, {firstName}</p>
+            </div>
+            <div className="rounded-2xl border p-4" style={{ background: 'var(--bg-glass)', borderColor: 'var(--border)' }}>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em]" style={{ color: 'var(--text-muted)' }}>Recorded visits</p>
+              <p className="mt-2 text-lg font-semibold" style={{ color: 'var(--text-primary)' }}>{versions.length}</p>
+            </div>
+            <div className="rounded-2xl border p-4" style={{ background: 'var(--bg-glass)', borderColor: 'var(--border)' }}>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em]" style={{ color: 'var(--text-muted)' }}>Status</p>
+              <p className="mt-2 text-lg font-semibold" style={{ color: 'var(--text-primary)' }}>{record ? 'Active' : 'No summary yet'}</p>
+            </div>
           </div>
         </motion.div>
-      )}
 
-      {versions.length === 0 ? (
-        <EmptyState icon={<FileText size={22} style={{ color:'var(--accent-blue)' }} />}
-          title="No treatment records yet"
-          description="Visit notes from your doctor or medications from an uploaded prescription will appear here." />
-      ) : (
-        <>
-          <StaggerList className="space-y-3">
-            {versions.map((v) => <StaggerItem key={v.id}><VersionCard version={v} /></StaggerItem>)}
-          </StaggerList>
-          {hasMore && (
-            <motion.button whileHover={{scale:1.02}} whileTap={{scale:0.98}}
-              onClick={loadMore} className="btn-ghost w-full mt-4 text-sm">Load more</motion.button>
-          )}
-        </>
-      )}
+        <SectionHeader
+          title="Medical Records"
+          subtitle={`${versions.length} visit${versions.length !== 1 ? 's' : ''} recorded`}
+        />
+
+        {record && (
+          <motion.div initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} className="glass-card p-6">
+            <div className="flex items-center justify-between mb-4">
+              <p className="font-display font-semibold" style={{ color:'var(--text-primary)' }}>Health snapshot</p>
+              <span className="badge badge-green">Active</span>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+              <MetaBadge label="Blood type"  value={record.blood_type ?? '—'} accent="#60A5FA" />
+              <MetaBadge label="Allergies"   value={record.allergies?.length ?? 0} accent="#F87171" />
+              <MetaBadge label="Conditions"  value={record.chronic_conditions?.length ?? 0} accent="#FCD34D" />
+              <MetaBadge label="Total visits" value={record.version_count ?? 0} accent="var(--accent-cyan)" />
+            </div>
+          </motion.div>
+        )}
+
+        {versions.length === 0 ? (
+          <EmptyState
+            icon={<FileText size={22} style={{ color:'var(--accent-blue)' }} />}
+            title="No treatment records yet"
+            description="Visit notes from your doctor or medications from an uploaded prescription will appear here."
+          />
+        ) : (
+          <>
+            <StaggerList className="space-y-3">
+              {versions.map((v) => <StaggerItem key={v.id}><VersionCard version={v} /></StaggerItem>)}
+            </StaggerList>
+            {hasMore && (
+              <motion.button whileHover={{scale:1.02}} whileTap={{scale:0.98}}
+                onClick={loadMore} className="btn-ghost w-full mt-4 text-sm">Load more</motion.button>
+            )}
+          </>
+        )}
+      </div>
     </PageTransition>
   );
 }

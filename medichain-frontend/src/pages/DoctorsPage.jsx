@@ -8,7 +8,7 @@ import { doctorsApi, appointmentsApi }      from '@/services/api';
 import { useAuthStore }                     from '@/store/authStore';
 import { PageTransition, StaggerList, StaggerItem, Skeleton } from '@/components/animations';
 import { SectionHeader, StatusBadge, EmptyState, Spinner } from '@/components/ui';
-import { Search, Star, Clock, Calendar, Users, GitBranch, ShieldCheck, Upload } from 'lucide-react';
+import { Search, Star, Clock, Calendar, Users, GitBranch, ShieldCheck, Upload, Sparkles } from 'lucide-react';
 import { format, isPast }                   from 'date-fns';
 import toast                                from 'react-hot-toast';
 
@@ -18,13 +18,14 @@ function DoctorCard({ doc }) {
   return (
     <Link to={`/doctors/${doc.id}`}>
       <motion.div
-        whileHover={{ y:-6, boxShadow:'0 16px 40px rgba(11,94,215,0.18)' }}
+        whileHover={{ y:-6, boxShadow:'0 16px 40px rgba(11,94,215,0.14)' }}
         whileTap={{ scale:0.98 }}
         className="glass-card p-5 h-full flex flex-col cursor-pointer"
+        style={{ background: 'var(--bg-surface)' }}
       >
         <div className="flex items-start gap-4 mb-4">
           <div className="w-14 h-14 rounded-2xl flex-shrink-0 flex items-center justify-center font-display font-bold text-xl text-white"
-            style={{ background: 'linear-gradient(135deg, #0B5ED7, #00D4FF)' }}>
+            style={{ background: 'linear-gradient(135deg, #0B5ED7, #00D4FF)', boxShadow: '0 10px 24px rgba(11,94,215,0.18)' }}>
             {(doc.fullName ?? 'D')[0]}
           </div>
           <div className="flex-1 min-w-0">
@@ -48,7 +49,7 @@ function DoctorCard({ doc }) {
         </div>
 
         <motion.div initial={{ opacity:0 }} whileHover={{ opacity:1 }}
-          className="mt-2 pt-2 border-t text-center text-xs font-semibold" style={{ borderColor:'var(--border)', color:'var(--accent-cyan)' }}>
+            className="mt-3 pt-3 border-t text-center text-xs font-semibold" style={{ borderColor:'var(--border)', color:'var(--accent-cyan)' }}>
           Book appointment →
         </motion.div>
       </motion.div>
@@ -78,6 +79,33 @@ export function DoctorsPage() {
 
   return (
     <PageTransition className="page-section">
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="glass-card relative overflow-hidden p-6 md:p-8 mb-6"
+      >
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background: 'radial-gradient(circle at 18% 18%, rgba(0,212,255,0.12), transparent 28%), radial-gradient(circle at 86% 10%, rgba(11,94,215,0.14), transparent 30%), linear-gradient(135deg, var(--bg-surface), var(--bg-surface2))',
+          }}
+        />
+        <div className="relative z-10 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-2xl">
+            <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.24em]" style={{ color: 'var(--accent-cyan)' }}>
+              <Sparkles size={12} />
+              <span>Find care</span>
+            </div>
+            <h1 className="mt-3 font-display font-bold text-3xl md:text-4xl" style={{ color: 'var(--text-primary)' }}>
+              Choose a specialist with confidence
+            </h1>
+            <p className="mt-3 text-sm md:text-base leading-7" style={{ color: 'var(--text-secondary)' }}>
+              Browse verified specialists, compare ratings, and book the right appointment without the usual medical portal friction.
+            </p>
+          </div>
+        </div>
+      </motion.div>
+
       <SectionHeader title="Doctor Directory" subtitle="Browse verified specialists and book appointments" />
 
       {/* Search + filter */}
@@ -160,8 +188,8 @@ export function DoctorProfilePage() {
   return (
     <PageTransition className="page-section max-w-4xl">
       {/* Profile card */}
-      <motion.div initial={{opacity:0,y:16}} animate={{opacity:1,y:0}}
-        className="glass-card p-7 mb-6 relative overflow-hidden">
+          <motion.div initial={{opacity:0,y:16}} animate={{opacity:1,y:0}}
+        className="glass-card p-7 mb-6 relative overflow-hidden" style={{ background: 'var(--bg-surface)' }}>
         <div className="absolute top-0 right-0 w-64 h-64 rounded-full pointer-events-none"
           style={{ background:'radial-gradient(ellipse at center, rgba(0,212,255,0.06), transparent 70%)' }} />
         <div className="flex flex-col sm:flex-row items-start gap-6">
@@ -207,7 +235,7 @@ export function DoctorProfilePage() {
 
       <div className="grid lg:grid-cols-2 gap-6">
         {/* Availability */}
-        <motion.div initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{delay:0.15}} className="glass-card p-6">
+        <motion.div initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{delay:0.15}} className="glass-card p-6" style={{ background: 'var(--bg-surface)' }}>
           <h2 className="font-display font-semibold text-lg mb-4" style={{ color:'var(--text-primary)' }}>Book appointment</h2>
           <div className="mb-4">
             <label className="block text-xs font-semibold mb-1.5 uppercase tracking-wider" style={{ color:'var(--text-muted)' }}>Select date</label>
@@ -238,7 +266,7 @@ export function DoctorProfilePage() {
         </motion.div>
 
         {/* Reviews */}
-        <motion.div initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{delay:0.22}} className="glass-card p-6">
+        <motion.div initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{delay:0.22}} className="glass-card p-6" style={{ background: 'var(--bg-surface)' }}>
           <h2 className="font-display font-semibold text-lg mb-4" style={{ color:'var(--text-primary)' }}>
             Reviews <span className="text-sm font-sans font-normal" style={{ color:'var(--text-muted)' }}>({ratings.length})</span>
           </h2>
@@ -344,12 +372,25 @@ export function AppointmentBookPage() {
     <PageTransition className="page-section max-w-xl">
       <AnimatePresence>{confirmed && <ConfirmModal appt={confirmed} onDone={() => navigate('/appointments')} />}</AnimatePresence>
 
-      <div className="mb-8">
-        <h1 className="font-display font-bold text-3xl" style={{ color:'var(--text-primary)' }}>Book appointment</h1>
-        {doctor && <p className="text-sm mt-1" style={{ color:'var(--text-muted)' }}>with <span style={{ color:'var(--accent-cyan)' }}>Dr. {doctor.fullName}</span>{doctor.specialization && ` · ${doctor.specialization}`}</p>}
-      </div>
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="glass-card p-6 mb-6"
+        style={{ background: 'var(--bg-surface)' }}
+      >
+        <div className="flex items-center gap-3">
+          <div className="w-11 h-11 rounded-2xl flex items-center justify-center text-white"
+            style={{ background: 'linear-gradient(135deg,#0B5ED7,#00D4FF)' }}>
+            <Sparkles size={16} />
+          </div>
+          <div>
+            <h1 className="font-display font-bold text-3xl" style={{ color:'var(--text-primary)' }}>Book appointment</h1>
+            {doctor && <p className="text-sm mt-1" style={{ color:'var(--text-muted)' }}>with <span style={{ color:'var(--accent-cyan)' }}>Dr. {doctor.fullName}</span>{doctor.specialization && ` · ${doctor.specialization}`}</p>}
+          </div>
+        </div>
+      </motion.div>
 
-      <div className="glass-card p-7">
+      <div className="glass-card p-7" style={{ background: 'var(--bg-surface)' }}>
         <form onSubmit={submit} className="space-y-5">
           {/* Type toggle */}
           <div>
@@ -423,8 +464,24 @@ export function AppointmentsPage() {
 
   return (
     <PageTransition className="page-section">
-      <SectionHeader title="Appointments" subtitle={`${appts.length} total`}
-        action={user?.role==='patient' && <Link to="/doctors"><button className="btn-primary text-sm">+ Book new</button></Link>} />
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="glass-card relative overflow-hidden p-6 md:p-8 mb-6"
+      >
+        <div className="pointer-events-none absolute inset-0"
+          style={{ background: 'radial-gradient(circle at 18% 18%, rgba(0,212,255,0.10), transparent 28%), radial-gradient(circle at 82% 10%, rgba(11,94,215,0.12), transparent 30%)' }} />
+        <div className="relative z-10 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.24em]" style={{ color: 'var(--accent-cyan)' }}>Schedule</p>
+            <h1 className="mt-3 font-display font-bold text-3xl" style={{ color:'var(--text-primary)' }}>Appointments</h1>
+            <p className="text-sm mt-2" style={{ color:'var(--text-secondary)' }}>{appts.length} total · A clearer view of past, upcoming, and cancelled visits</p>
+          </div>
+          {user?.role==='patient' && <Link to="/doctors"><button className="btn-primary text-sm">+ Book new</button></Link>}
+        </div>
+      </motion.div>
+
+      <SectionHeader title="Appointments" subtitle={`${appts.length} total`} />
 
       {/* Tabs */}
       <div className="flex gap-1 p-1 rounded-xl mb-6 w-fit" style={{ background:'var(--bg-surface2)' }}>
@@ -471,7 +528,7 @@ function AppointmentCard({ appt, userRole, onStatusChange }) {
 
   return (
     <motion.div layout initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} exit={{opacity:0,scale:0.96}}
-      whileHover={{y:-3}} className="glass-card p-5">
+      whileHover={{y:-3}} className="glass-card p-5" style={{ background: 'var(--bg-surface)' }}>
       <div className="flex items-start justify-between gap-3 mb-4">
         <div>
           <div className="flex items-center gap-2 mb-1">

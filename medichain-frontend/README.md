@@ -1,4 +1,6 @@
-# MediChain Frontend — Phase 8 Integration
+# MedAtlas AI Frontend — voice-first healthcare experience
+
+This frontend is the conversational shell for MedAtlas AI. ElevenLabs should power voice interaction here, while all healthcare reasoning and patient-data access remain in the backend.
 
 ## Run the full stack
 
@@ -19,6 +21,16 @@ npm run dev            # UI on :5173
 ```
 
 All /api/* requests are proxied from :5173 → :3000 via vite.config.js.
+
+## Frontend role in MedAtlas AI
+
+The React app should present:
+- microphone and continuous conversation controls
+- live transcription and response history
+- patient cards, timelines, prescriptions, and lab visualizations
+- transparent supporting context for each spoken answer
+
+The frontend should never talk to databases or medical documents directly. It should only call backend APIs or receive structured results that the voice layer can present naturally.
 
 ## What Phase 8 adds
 

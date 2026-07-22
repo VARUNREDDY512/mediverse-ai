@@ -49,23 +49,26 @@ function NavItem({ to, icon: Icon, label, unread = 0 }) {
           whileHover={{ x: 3 }}
           whileTap={{ scale: 0.97 }}
           className={clsx(
-            'relative flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium',
+            'relative flex items-center gap-3 px-3.5 py-2.75 rounded-2xl text-sm font-medium border',
             'transition-all duration-200 cursor-pointer group',
             isActive
-              ? 'text-white border'
+              ? 'text-[var(--text-primary)]'
               : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
           )}
           style={isActive ? {
-            background: 'linear-gradient(135deg, rgba(11,94,215,0.2), rgba(0,212,255,0.1))',
-            borderColor: 'rgba(0,212,255,0.2)',
-          } : undefined}
+            background: 'linear-gradient(135deg, rgba(11,94,215,0.14), rgba(0,212,255,0.06))',
+            borderColor: 'rgba(0,212,255,0.22)',
+            boxShadow: '0 10px 24px rgba(11,94,215,0.08)',
+          } : {
+            borderColor: 'transparent',
+          }}
           onMouseEnter={(e) => { if (!isActive) e.currentTarget.style.background = 'var(--accent-glow)'; }}
           onMouseLeave={(e) => { if (!isActive) e.currentTarget.style.background = 'transparent'; }}
         >
           {isActive && (
             <motion.div
               layoutId="nav-active-bar"
-              className="absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-5 rounded-full"
+              className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 rounded-full"
               style={{ background: 'linear-gradient(180deg, #0B5ED7, #00D4FF)' }}
             />
           )}
@@ -103,62 +106,82 @@ export default function AppLayout() {
 
   return (
     <div className="flex h-screen overflow-hidden" style={{ background: 'var(--bg-base)' }}>
-      {/* Sidebar */}
       <motion.aside
         initial={{ x: -260 }}
         animate={{ x: 0 }}
         transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-        className="w-[240px] flex-shrink-0 flex flex-col border-r"
-        style={{ borderColor: 'var(--border)', background: 'var(--bg-surface)' }}
+        className="w-[284px] flex-shrink-0 flex flex-col border-r relative overflow-hidden"
+        style={{
+          borderColor: 'var(--border)',
+          background: 'linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-surface2) 100%)',
+        }}
       >
-        {/* Logo */}
-        <div className="px-5 py-5 border-b" style={{ borderColor: 'var(--border)' }}>
+        <div
+          className="pointer-events-none absolute inset-x-0 top-0 h-44"
+          style={{
+            background: 'radial-gradient(circle at 20% 20%, rgba(0,212,255,0.10), transparent 35%), radial-gradient(circle at 80% 0%, rgba(11,94,215,0.14), transparent 35%)',
+          }}
+        />
+
+        <div className="relative z-10 px-5 py-5 border-b" style={{ borderColor: 'var(--border)' }}>
           <Logo />
         </div>
 
-        {/* User pill */}
-        <div className="px-4 py-3 border-b" style={{ borderColor: 'var(--border)' }}>
-          <div className="flex items-center gap-3 px-3 py-2.5 rounded-xl"
-            style={{ background: 'var(--bg-surface2)' }}>
-            <div className="w-8 h-8 rounded-xl flex items-center justify-center text-white text-xs font-bold flex-shrink-0"
-              style={{ background: 'linear-gradient(135deg, #0B5ED7, #00D4FF)' }}>
-              {(user?.fullName ?? user?.role ?? 'U')[0].toUpperCase()}
-            </div>
-            <div className="flex-1 min-w-0">
-              <p className="text-sm font-semibold truncate" style={{ color: 'var(--text-primary)' }}>
-                {user?.fullName?.split(' ')[0] ?? 'User'}
-              </p>
-              <p className="text-[11px] capitalize" style={{ color: 'var(--accent-cyan)' }}>
-                {user?.role}
-              </p>
+        <div className="relative z-10 px-4 py-4 border-b" style={{ borderColor: 'var(--border)' }}>
+          <div className="rounded-3xl p-4 border" style={{ background: 'var(--bg-glass)', borderColor: 'var(--border)' }}>
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-2xl flex items-center justify-center text-white text-xs font-bold flex-shrink-0"
+                style={{ background: 'linear-gradient(135deg, #0B5ED7, #00D4FF)' }}>
+                {(user?.fullName ?? user?.role ?? 'U')[0].toUpperCase()}
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="text-sm font-semibold truncate" style={{ color: 'var(--text-primary)' }}>
+                  {user?.fullName?.split(' ')[0] ?? 'User'}
+                </p>
+                <div className="mt-1 flex items-center gap-2">
+                  <span className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold capitalize"
+                    style={{ background: 'var(--accent-glow)', color: 'var(--accent-cyan)' }}>
+                    {user?.role}
+                  </span>
+                  <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Care hub</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Main nav */}
-        <nav className="flex-1 overflow-y-auto scrollbar-none px-3 py-3 space-y-0.5">
+        <nav className="relative z-10 flex-1 overflow-y-auto scrollbar-none px-3 py-3 space-y-0.5">
+          <div className="px-2 pb-2 text-[11px] font-semibold uppercase tracking-[0.24em]" style={{ color: 'var(--text-muted)' }}>
+            Navigation
+          </div>
           {navItems.map((item) => <NavItem key={item.to} {...item} />)}
-          <div className="pt-2 mt-2 border-t" style={{ borderColor: 'var(--border)' }}>
+          <div className="pt-3 mt-3 border-t" style={{ borderColor: 'var(--border)' }}>
+            <div className="px-2 pb-2 text-[11px] font-semibold uppercase tracking-[0.24em]" style={{ color: 'var(--text-muted)' }}>
+              More
+            </div>
             {BOTTOM_NAV.map((item) => (
               <NavItem key={item.to} {...item} unread={item.isNotif ? unread : 0} />
             ))}
           </div>
         </nav>
 
-        {/* Footer */}
-        <div className="px-4 py-4 border-t space-y-2" style={{ borderColor: 'var(--border)' }}>
-          <div className="flex items-center justify-between px-3 py-2 rounded-xl"
-            style={{ background: 'var(--bg-surface2)' }}>
-            <span className="text-xs" style={{ color: 'var(--text-muted)' }}>Appearance</span>
+        <div className="relative z-10 px-4 py-4 border-t space-y-3" style={{ borderColor: 'var(--border)' }}>
+          <div className="rounded-3xl p-3 border flex items-center justify-between gap-3" style={{ background: 'var(--bg-glass)', borderColor: 'var(--border)' }}>
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em]" style={{ color: 'var(--text-muted)' }}>Appearance</p>
+              <p className="text-sm mt-1" style={{ color: 'var(--text-primary)' }}>Dark or light</p>
+            </div>
             <ThemeToggle />
           </div>
+
           <motion.button
-            whileHover={{ x: 3 }} whileTap={{ scale: 0.97 }}
+            whileHover={{ x: 3 }}
+            whileTap={{ scale: 0.97 }}
             onClick={handleLogout}
-            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors duration-200"
-            style={{ color: 'var(--text-muted)' }}
-            onMouseEnter={(e) => e.currentTarget.style.color = '#F87171'}
-            onMouseLeave={(e) => e.currentTarget.style.color = 'var(--text-muted)'}
+            className="w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-medium transition-colors duration-200 border"
+            style={{ color: 'var(--text-muted)', background: 'var(--bg-surface)', borderColor: 'var(--border)' }}
+            onMouseEnter={(e) => { e.currentTarget.style.color = '#F87171'; e.currentTarget.style.borderColor = 'rgba(248,113,113,0.35)'; }}
+            onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--text-muted)'; e.currentTarget.style.borderColor = 'var(--border)'; }}
           >
             <LogOut size={16} />
             Sign out
@@ -166,7 +189,6 @@ export default function AppLayout() {
         </div>
       </motion.aside>
 
-      {/* Page content */}
       <main className="flex-1 overflow-y-auto" style={{ background: 'var(--bg-base)' }}>
         <AnimatePresence mode="wait">
           <Outlet />

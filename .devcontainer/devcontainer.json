@@ -1,0 +1,24 @@
+{
+  "name": "mediverse-ai-codespace",
+  "dockerComposeFile": [
+    "../medichain-backend/docker-compose.yml"
+  ],
+  "remoteUser": "root",
+  "service": "api",
+  "workspaceFolder": "/workspaces/mediverse-ai",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-azuretools.vscode-docker",
+        "ms-vscode.vscode-typescript-next",
+        "ms-python.python",
+        "ms-remote.remote-containers"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  },
+  "forwardPorts": [3000, 5173, 5432, 6379, 8000, 9000, 9001],
+  "postCreateCommand": "cd /workspaces/mediverse-ai/medichain-backend && npm install"
+}

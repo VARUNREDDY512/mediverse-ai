@@ -1,5 +1,7 @@
 import { motion, AnimatePresence } from 'framer-motion';
+import { Link }                    from 'react-router-dom';
 import { useThemeStore }           from '@/store/themeStore';
+import { ROUTES }                  from '@/utils/constants.js';
 import { Sun, Moon }               from 'lucide-react';
 import clsx                        from 'clsx';
 
@@ -41,11 +43,11 @@ export function ThemeToggle({ className = '' }) {
 export function Logo({ size = 'md' }) {
   const sizes = { sm: 'h-7', md: 'h-8', lg: 'h-10' };
   return (
-    <div className="flex items-center gap-2.5">
+    <Link to={ROUTES.HOME} className="flex items-center gap-2.5 group cursor-pointer select-none" aria-label="Go to home">
       <div className={clsx(
         'aspect-square rounded-xl flex items-center justify-center',
         'bg-gradient-to-br from-brand-blue to-brand-cyan',
-        'shadow-glow-blue',
+        'shadow-glow-blue transition-transform duration-200 group-hover:scale-105 group-hover:shadow-[0_0_28px_rgba(0,212,255,0.25)]',
         sizes[size]
       )}
         style={{ padding: '6px' }}
@@ -64,7 +66,7 @@ export function Logo({ size = 'md' }) {
       >
         Medi<span className="gradient-text">Chain</span>
       </span>
-    </div>
+    </Link>
   );
 }
 

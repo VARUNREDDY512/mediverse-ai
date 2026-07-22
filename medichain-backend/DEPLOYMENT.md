@@ -1,4 +1,4 @@
-# MediChain — Deployment Guide
+# MedAtlas AI — Deployment Guide
 
 ## Architecture
 
@@ -18,6 +18,8 @@ Internet
 
 [AI Workers] ──► [Redis queues] ──► [PostgreSQL]
 ```
+
+The current deployment still reflects the MediChain stack, but the target MedAtlas AI architecture keeps the same deployment principles: separate the voice layer, secure the backend orchestration layer, and keep medical data inside controlled services.
 
 ---
 
@@ -40,7 +42,7 @@ VITE_API_BASE_URL=/api npm run build
 cd ..
 
 # Start full production stack
-docker-compose -f docker-compose.prod.yml up -d --build
+docker compose -f docker-compose.prod.yml --env-file .env.prod up -d --build
 ```
 
 ### 3. Verify

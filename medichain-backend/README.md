@@ -1,7 +1,9 @@
-# MediChain Backend — Express.js API
+# MedAtlas AI Backend — orchestration and medical intelligence
 
-Production-grade REST API for the MediChain healthcare records platform.
-Built with Node.js, Express, PostgreSQL, and Redis.
+Production-grade healthcare backend for the MedAtlas AI platform.
+The current implementation is the incremental MediChain foundation; the target architecture centers on secure tool endpoints, AI orchestration, retrieval-augmented generation, and healthcare-grade auditability.
+
+For the target architecture, see [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Quick Start
 
@@ -70,6 +72,19 @@ The API will be live at `http://localhost:3000`.
 | PATCH | /api/admin/users/:id/status | JWT | admin |
 | POST | /api/admin/doctors/:id/verify | JWT | admin |
 | GET | /api/admin/audit-log | JWT | admin |
+
+## MedAtlas AI direction
+
+The current codebase already provides the records, access, prescription, appointment, and notification domains that MedAtlas can build on. The next migration step is to add dedicated AI tool endpoints for:
+- patient history retrieval
+- prescription checking
+- lab interpretation
+- RAG-backed medical Q&A
+- symptom assessment
+- emergency triage
+- patient summary generation
+
+ElevenLabs should remain the conversational shell only. All medical reasoning, record access, and orchestration should stay inside this backend boundary or a future FastAPI orchestration service.
 
 ## Response Shape
 

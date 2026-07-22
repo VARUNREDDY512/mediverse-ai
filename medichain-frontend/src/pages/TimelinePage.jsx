@@ -7,12 +7,12 @@ import { SectionHeader }           from '@/components/ui';
 import { format }                  from 'date-fns';
 
 const TYPE_CONFIG = {
-  initial:         { color:'#00D4FF', glow:'rgba(0,212,255,0.5)',   label:'Initial visit',    dot:'ring-2 ring-[#00D4FF]' },
-  major_update:    { color:'#F59E0B', glow:'rgba(245,158,11,0.5)',  label:'Major update',     dot:'ring-2 ring-amber-400' },
-  clinical_update: { color:'#3B82F6', glow:'rgba(59,130,246,0.5)',  label:'Clinical update',  dot:'ring-2 ring-blue-400'  },
-  vitals_update:   { color:'#8B5CF6', glow:'rgba(139,92,246,0.5)',  label:'Vitals update',    dot:'ring-2 ring-purple-400'},
-  emergency:       { color:'#EF4444', glow:'rgba(239,68,68,0.5)',   label:'Emergency',        dot:'ring-2 ring-red-400'   },
-  minor_update:    { color:'#6B7280', glow:'rgba(107,114,128,0.3)', label:'Minor update',     dot:''                      },
+  initial:         { color:'#38BDF8', glow:'rgba(56,189,248,0.22)', label:'Initial visit',    dot:'ring-2 ring-sky-300'   },
+  major_update:    { color:'#F59E0B', glow:'rgba(245,158,11,0.22)', label:'Major update',     dot:'ring-2 ring-amber-300' },
+  clinical_update: { color:'#60A5FA', glow:'rgba(96,165,250,0.22)', label:'Clinical update',  dot:'ring-2 ring-blue-300'  },
+  vitals_update:   { color:'#34D399', glow:'rgba(52,211,153,0.22)', label:'Vitals update',    dot:'ring-2 ring-emerald-300'},
+  emergency:       { color:'#F87171', glow:'rgba(248,113,113,0.22)',label:'Emergency',        dot:'ring-2 ring-red-300'    },
+  minor_update:    { color:'#94A3B8', glow:'rgba(148,163,184,0.18)',label:'Minor update',     dot:''                      },
 };
 
 function TimelineNode({ entry, index, isExpanded, onToggle }) {
@@ -28,7 +28,7 @@ function TimelineNode({ entry, index, isExpanded, onToggle }) {
           style={{
             top: '-32px',
             height: '32px',
-            background: `linear-gradient(180deg, ${cfg.color}44, ${cfg.color}88)`,
+            background: `linear-gradient(180deg, ${cfg.color}22, ${cfg.color}66)`,
           }}
         />
       )}
@@ -237,7 +237,7 @@ export default function TimelinePage() {
             className="absolute left-1/2 -translate-x-1/2 w-px"
             style={{
               top:0, bottom:0,
-              background: 'linear-gradient(180deg, transparent, rgba(0,212,255,0.3) 10%, rgba(11,94,215,0.2) 90%, transparent)',
+              background: 'linear-gradient(180deg, transparent, rgba(56,189,248,0.18) 10%, rgba(96,165,250,0.14) 90%, transparent)',
             }}
           />
           <div className="relative">
