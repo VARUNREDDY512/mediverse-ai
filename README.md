@@ -40,8 +40,6 @@ A privacy-first, **full-stack healthcare records & AI platform** engineered in *
 ## Ontological Architecture
 
 ```mermaid
-flowchart LR
-    User["User (Patient / Doctor / Admin)"]
 flowchart TD
     Root["Mediverse-Ai Platform (167 source files · 15,961 LOC)"]
 
