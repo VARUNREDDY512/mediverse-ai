@@ -23,7 +23,8 @@ import { downloadFromS3 }         from '../../storage/s3Client.js';
 import { logger }                 from '../../utils/logger.js';
 import { env }                    from '../../config/env.js';
 
-export const transcriptionQueue = new Bull('transcription', { createClient: () => redisQueue });
+import { transcriptionQueue } from '../shared/agentQueue.js';
+export { transcriptionQueue };
 
 const INDIAN_LANGS = new Set(['hi','bn','gu','kn','ml','mr','or','pa','ta','te','ur']);
 

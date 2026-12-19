@@ -58,6 +58,58 @@ CREATE POLICY rls_medical_records ON medical_records
     )
   );
 
+-- ── Record versions: owner or doctor with active approved grant ──
+CREATE POLICY rls_record_versions ON record_versions
+  FOR ALL TO app_user
+  USING (
+    EXISTS (
+      SELECT 1 FROM medical_records mr
+      WHERE  mr.id = record_versions.record_id
+        AND (
+          mr.patient_id = NULLIF(current_setting('app.current_user_id', TRUE), '')::UUID
+          OR EXISTS (
+            SELECT 1 FROM access_grants ag
+            WHERE  ag.record_id = mr.id
+              AND  ag.doctor_id = NULLIF(current_setting('app.current_user_id', TRUE), '')::UUID
+              AND  ag.status    = 'approved'
+              AND  (ag.expires_at IS NULL OR ag.expires_at > NOW())
+          )
+        )
+    )
+  );
+
+-- ── Access grants: doctor on the grant or patient who owns the record ──
+CREATE POLICY rls_access_grants ON access_grants
+  FOR ALL TO app_user
+  USING (
+    doctor_id = NULLIF(current_setting('app.current_user_id', TRUE), '')::UUID
+    OR EXISTS (
+      SELECT 1 FROM medical_records mr
+      WHERE  mr.id = access_grants.record_id
+        AND  mr.patient_id = NULLIF(current_setting('app.current_user_id', TRUE), '')::UUID
+    )
+  );
+
+-- ── Prescriptions: patient owns record or doctor has active grant ──
+CREATE POLICY rls_prescriptions ON prescriptions
+  FOR ALL TO app_user
+  USING (
+    EXISTS (
+      SELECT 1 FROM medical_records mr
+      WHERE  mr.id = prescriptions.record_id
+        AND (
+          mr.patient_id = NULLIF(current_setting('app.current_user_id', TRUE), '')::UUID
+          OR EXISTS (
+            SELECT 1 FROM access_grants ag
+            WHERE  ag.record_id = mr.id
+              AND  ag.doctor_id = NULLIF(current_setting('app.current_user_id', TRUE), '')::UUID
+              AND  ag.status    = 'approved'
+              AND  (ag.expires_at IS NULL OR ag.expires_at > NOW())
+          )
+        )
+    )
+  );
+
 -- ── Notifications: user only sees their own ────────────────────
 CREATE POLICY rls_notifications ON notifications
   FOR ALL TO app_user

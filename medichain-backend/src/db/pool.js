@@ -32,9 +32,18 @@ export async function query(sql, params = [], { write = false, userId = null } =
   const client = await pool.connect();
   try {
     if (userId) {
-      await client.query(`SET LOCAL app.current_user_id = '${userId}'`);
+      await client.query('BEGIN');
+      await client.query("SELECT set_config('app.current_user_id', $1, true)", [String(userId)]);
+      const result = await client.query(sql, params);
+      await client.query('COMMIT');
+      return result;
     }
     return await client.query(sql, params);
+  } catch (err) {
+    if (userId) {
+      await client.query('ROLLBACK').catch(() => {});
+    }
+    throw err;
   } finally {
     client.release();
   }
@@ -49,10 +58,10 @@ export async function query(sql, params = [], { write = false, userId = null } =
 export async function transaction(fn, userId = null) {
   const client = await primary.connect();
   try {
-    if (userId) {
-      await client.query(`SET LOCAL app.current_user_id = '${userId}'`);
-    }
     await client.query('BEGIN');
+    if (userId) {
+      await client.query("SELECT set_config('app.current_user_id', $1, true)", [String(userId)]);
+    }
     const result = await fn(client);
     await client.query('COMMIT');
     return result;

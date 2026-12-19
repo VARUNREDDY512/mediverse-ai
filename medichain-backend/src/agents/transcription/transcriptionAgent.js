@@ -33,7 +33,8 @@ import { logger }        from '../../utils/logger.js';
 import { env }           from '../../config/env.js';
 import { downloadFromS3 } from '../../storage/s3Client.js';
 
-export const transcriptionQueue = new Bull('transcription', { createClient: () => redisQueue });
+import { transcriptionQueue } from '../shared/agentQueue.js';
+export { transcriptionQueue };
 
 // Supported Indian language codes (ISO 639-1 / BCP-47)
 const INDIAN_LANGUAGES = {

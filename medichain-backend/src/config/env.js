@@ -11,6 +11,7 @@ const schema = z.object({
   REDIS_QUEUE_URL:       z.string().default('redis://localhost:6379/1'),
 
   JWT_SECRET:            z.string().min(32),
+  JWT_REFRESH_SECRET:    z.string().min(32).optional(),
   JWT_ACCESS_EXPIRY:     z.string().default('15m'),
   JWT_REFRESH_EXPIRY:    z.string().default('7d'),
 
@@ -24,6 +25,11 @@ const schema = z.object({
 
   ANTHROPIC_API_KEY:     z.string().optional(),
   OPENAI_API_KEY:        z.string().optional(),
+  GEMINI_API_KEY:        z.string().optional(),
+  HUGGINGFACE_API_KEY:   z.string().optional(),
+  SARVAM_API_KEY:        z.string().optional(),
+  OLLAMA_URL:            z.string().url().optional(),
+  OLLAMA_MODEL:          z.string().optional(),
 
   PG_ENCRYPT_KEY:        z.string().min(32),
   ALLOWED_ORIGINS:       z.string().default('http://localhost:5173'),

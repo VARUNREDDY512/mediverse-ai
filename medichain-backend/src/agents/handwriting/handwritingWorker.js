@@ -20,7 +20,8 @@ import { downloadFromS3 }         from '../../storage/s3Client.js';
 import { logger }                 from '../../utils/logger.js';
 import { env }                    from '../../config/env.js';
 
-export const handwritingQueue = new Bull('handwriting', { createClient: () => redisQueue });
+import { handwritingQueue } from '../shared/agentQueue.js';
+export { handwritingQueue };
 
 function parseHandwritingOutput(rawText, source) {
   const clean  = rawText.replace(/```json|```/g, '').trim();

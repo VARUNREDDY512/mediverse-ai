@@ -22,6 +22,7 @@ import DoctorRecordWorkspacePage from '@/pages/DoctorRecordWorkspacePage.jsx';
 import { AccessManagerPage }  from '@/pages/AccessManagerPage.jsx';
 import { PrescriptionUploadPage } from '@/pages/AccessManagerPage.jsx';
 import { AIStatusPage }       from '@/pages/AccessManagerPage.jsx';
+import AIToolsPage            from '@/pages/AIToolsPage.jsx';
 import { NotificationsPage }  from '@/pages/AccessManagerPage.jsx';
 import  SettingsPage        from '@/pages/AccessManagerPage.jsx';
 import {
@@ -98,6 +99,9 @@ export default function App() {
             }/>
             <Route path={ROUTES.UPLOAD} element={
               <ProtectedRoute roles={[ROLES.PATIENT]}><PrescriptionUploadPage /></ProtectedRoute>
+            }/>
+            <Route path={ROUTES.AI_TOOLS} element={
+              <ProtectedRoute roles={[ROLES.PATIENT]}><AIToolsPage /></ProtectedRoute>
             }/>
             <Route path={ROUTES.AI_STATUS()} element={
               <ProtectedRoute roles={[ROLES.PATIENT]}><AIStatusPage /></ProtectedRoute>

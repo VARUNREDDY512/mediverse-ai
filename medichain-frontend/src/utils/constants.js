@@ -70,6 +70,7 @@ export const ROUTES = {
   TIMELINE:     '/records/timeline',
   ACCESS:       '/access',
   UPLOAD:       '/prescriptions/upload',
+  AI_TOOLS:     '/ai-tools',
   AI_STATUS:    (id = ':id') => `/ai/status/${id}`,
   NOTIFICATIONS:'/notifications',
   SETTINGS:     '/settings',

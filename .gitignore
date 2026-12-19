@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Environment files & secrets
+.env
+.env.*
+!.env.example
+!.env.prod.example
+
+# Build & test outputs
+dist/
+build/
+coverage/
+.coverage
+.pytest_cache/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db

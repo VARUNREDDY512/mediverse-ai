@@ -87,12 +87,54 @@ function MouseReactive() {
 
 // ── Main exported component ──────────────────────────────────
 export default function DNAScene({ className = '' }) {
+  const [contextLost, setContextLost] = useState(false);
+  const cleanupRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      cleanupRef.current?.();
+      cleanupRef.current = null;
+    };
+  }, []);
+
+  const handleCreated = ({ gl }) => {
+    cleanupRef.current?.();
+
+    const canvas = gl.domElement;
+    const onContextLost = (event) => {
+      event.preventDefault();
+      setContextLost(true);
+    };
+    const onContextRestored = () => {
+      setContextLost(false);
+    };
+
+    canvas.addEventListener('webglcontextlost', onContextLost, false);
+    canvas.addEventListener('webglcontextrestored', onContextRestored, false);
+
+    cleanupRef.current = () => {
+      canvas.removeEventListener('webglcontextlost', onContextLost, false);
+      canvas.removeEventListener('webglcontextrestored', onContextRestored, false);
+    };
+  };
+
   return (
-    <div className={`w-full h-full ${className}`}>
+    <div className={`relative w-full h-full ${className}`}>
+      {contextLost && (
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,212,255,0.16),rgba(11,94,215,0.08)_45%,transparent_75%)]"
+        />
+      )}
       <Canvas
         camera={{ position: [0, 0, 6], fov: 48 }}
         gl={{ antialias: true, alpha: true }}
-        style={{ background: 'transparent' }}
+        onCreated={handleCreated}
+        style={{
+          background: 'transparent',
+          opacity: contextLost ? 0 : 1,
+          transition: 'opacity 300ms ease',
+        }}
       >
         <ambientLight intensity={0.3} />
         <pointLight position={[4, 4, 4]} intensity={2} color="#0B5ED7" />

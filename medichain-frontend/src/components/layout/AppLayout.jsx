@@ -10,7 +10,7 @@ import {
   LayoutDashboard, Users, Calendar, FileText,
   GitBranch, ShieldCheck, Upload, Bell,
   Settings, LogOut,
-  ClipboardList, Shield,
+  ClipboardList, Shield, Sparkles,
 } from 'lucide-react';
 
 const PATIENT_NAV = [
@@ -21,6 +21,7 @@ const PATIENT_NAV = [
   { to: ROUTES.TIMELINE, icon: GitBranch, label: 'Timeline' },
   { to: ROUTES.ACCESS, icon: ShieldCheck, label: 'Access Control' },
   { to: ROUTES.UPLOAD, icon: Upload, label: 'Upload Rx' },
+  { to: ROUTES.AI_TOOLS, icon: Sparkles, label: 'AI Tools' },
 ];
 
 const DOCTOR_NAV = [

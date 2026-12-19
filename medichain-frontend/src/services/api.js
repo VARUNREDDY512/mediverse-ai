@@ -73,9 +73,11 @@ export const prescriptionsApi = {
 
 // ── AI ────────────────────────────────────────────────────────
 export const aiApi = {
-  getSummary:        (pid)   => apiClient.get(`/ai/summary/${pid}`),
-  regenerateSummary: (pid)   => apiClient.post(`/ai/summary/${pid}/regenerate`),
-  transcribeResult:  (id)    => apiClient.get(`/ai/transcription/${id}/result`),
+  getSummary:             (pid)         => apiClient.get(`/ai/summary/${pid}`),
+  regenerateSummary:      (pid)         => apiClient.post(`/ai/summary/${pid}/regenerate`),
+  transcriptionUploadUrl: (d)           => apiClient.post('/ai/transcription/upload-url', d),
+  startTranscription:     (id, d = {})  => apiClient.post(`/ai/transcription/${id}/transcribe`, d),
+  transcribeResult:       (id)          => apiClient.get(`/ai/transcription/${id}/result`),
 };
 
 // ── Notifications ─────────────────────────────────────────────

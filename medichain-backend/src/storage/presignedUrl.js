@@ -40,19 +40,19 @@ const s3Public = new S3Client(publicConfig);
  * Signed with the PUBLIC endpoint so the browser's PUT request
  * matches the signature exactly (no host rewriting needed or done).
  */
-export async function issuePresignedPutUrl(s3Key, mimeType) {
+export async function issuePresignedPutUrl(s3Key, mimeType, expiresIn = PRESIGNED_URL_EXPIRY_SEC) {
   const cmd = new PutObjectCommand({
     Bucket:      env.S3_BUCKET_PRIMARY,
     Key:         s3Key,
     ContentType: mimeType,
   });
   try {
-    const url = await getSignedUrl(s3Public, cmd, { expiresIn: PRESIGNED_URL_EXPIRY_SEC });
+    const url = await getSignedUrl(s3Public, cmd, { expiresIn });
     logger.debug({ s3Key }, 'Presigned PUT URL issued');
     return url;
   } catch (err) {
-    logger.warn({ s3Key, err }, 'Presigned URL generation failed — returning placeholder');
-    return `https://s3-placeholder.dev/${env.S3_BUCKET_PRIMARY}/${s3Key}?dev=true&expires=${PRESIGNED_URL_EXPIRY_SEC}`;
+    logger.error({ s3Key, err }, 'Presigned URL generation failed');
+    throw err;
   }
 }
 

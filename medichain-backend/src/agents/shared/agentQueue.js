@@ -18,10 +18,12 @@ function createBullClient() {
   return redisQueue.duplicate();
 }
 
-export const ocrQueue        = new Bull('ocr',        { createClient: createBullClient });
-export const summaryQueue    = new Bull('summary',    { createClient: createBullClient });
-export const transcriptQueue = new Bull('transcript', { createClient: createBullClient });
-export const notifQueue      = new Bull('notif',      { createClient: createBullClient });
+export const ocrQueue           = new Bull('ocr',           { createClient: createBullClient });
+export const summaryQueue       = new Bull('summary',       { createClient: createBullClient });
+export const transcriptQueue    = new Bull('transcript',    { createClient: createBullClient });
+export const transcriptionQueue = new Bull('transcription', { createClient: createBullClient });
+export const handwritingQueue   = new Bull('handwriting',   { createClient: createBullClient });
+export const notifQueue         = new Bull('notif',         { createClient: createBullClient });
 
 // ── Dispatch helpers ──────────────────────────────────────────────────────────
 

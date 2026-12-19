@@ -27,7 +27,8 @@ import { logger }        from '../../utils/logger.js';
 import { env }           from '../../config/env.js';
 import { downloadFromS3 } from '../../storage/s3Client.js';
 
-export const handwritingQueue = new Bull('handwriting', { createClient: () => redisQueue });
+import { handwritingQueue } from '../shared/agentQueue.js';
+export { handwritingQueue };
 
 const HW_SCHEMA = `{
   "rawTranscript":  string,
