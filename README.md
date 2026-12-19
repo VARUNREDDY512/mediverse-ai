@@ -11,6 +11,11 @@ A privacy-first, **full-stack healthcare records & AI platform** engineered in *
 
 ---
 
+> [!NOTE]
+> **Medical & Prototype Disclaimer:** This project is for educational and demonstration purposes only and is **not** certified clinical or medical software. The `mediverse-api` RAG prototype uses **synthetic data only** and does not yet include authentication or grant enforcement — do not expose it publicly or use it with real patient records.
+
+---
+
 ## Quantitative Highlights & Benchmarks
 
 > Measured locally on Windows / Docker Desktop (`pgvector/pgvector:pg16`, PostgreSQL 15, Redis 7, MinIO via `pgsty/minio`, Python 3.12.10).
